@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log de errores (Modo oscuro) — AgentHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#9B2F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFDBD0',
+        'light-on-primary-container': '#5D1800',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#003733',
+        'light-tertiary': '#0051AF',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D8E2FF',
+        'light-on-tertiary-container': '#002E69',
+        'light-success': '#146C2E',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C4EED0',
+        'light-on-success-container': '#072711',
+        'light-warning': '#8C5000',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCBE',
+        'light-on-warning-container': '#2C1600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#261814',
+        'light-surface': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E3',
+        'light-surface-container-high': '#FCE3DB',
+        'light-on-surface': '#261814',
+        'light-on-surface-variant': '#59413A',
+        'light-outline': '#8D7168',
+        'light-outline-variant': '#E1BFB5',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#832600',
+        'dark-on-primary-container': '#FFDBD0',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#00504A',
+        'dark-on-secondary-container': '#9CF2E8',
+        'dark-tertiary': '#ADC6FF',
+        'dark-on-tertiary': '#002E69',
+        'dark-tertiary-container': '#004494',
+        'dark-on-tertiary-container': '#D8E2FF',
+        'dark-success': '#6DD58C',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#0F5223',
+        'dark-on-success-container': '#C4EED0',
+        'dark-warning': '#FFB870',
+        'dark-on-warning': '#4A2800',
+        'dark-warning-container': '#6B3B00',
+        'dark-on-warning-container': '#FFDCBE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D100C',
+        'dark-on-background': '#F7DDD6',
+        'dark-surface': '#1D100C',
+        'dark-surface-container-lowest': '#170B08',
+        'dark-surface-container-low': '#261814',
+        'dark-surface-container': '#2A1C18',
+        'dark-surface-container-high': '#352722',
+        'dark-on-surface': '#F7DDD6',
+        'dark-on-surface-variant': '#E1BFB5',
+        'dark-outline': '#A88A81',
+        'dark-outline-variant': '#59413A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar Desktop -->
+    <aside class="hidden lg:flex lg:w-72 lg:flex-col lg:shrink-0 min-h-[1024px] bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-lg flex items-center gap-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined">hub</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">AgentHub</span>
+      </div>
+      <nav aria-label="Navegación principal" class="flex-1 p-md flex flex-col gap-xs">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="../usuarios/GestionUsuarios.html" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">group</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestión de usuarios</span>
+        </a>
+        <a href="../agentes/GestionAgentes.html" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">smart_toy</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestión de agentes</span>
+        </a>
+        <a href="../skills/Skills.html" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">extension</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Skills</span>
+        </a>
+        <a href="../contrataciones/Contrataciones.html" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">handshake</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Contrataciones de agentes</span>
+        </a>
+        <a href="../errores/LogErrores.html" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded-md bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">error</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Log de errores</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobile-drawer" class="fixed inset-0 z-40 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+      <div id="drawer-backdrop" class="fixed inset-0 bg-light-on-surface/50"></div>
+      <aside class="relative w-72 max-w-[85vw] min-h-[1024px] bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="h-16 px-md flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-sm">
+            <div class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md">hub</span>
+            </div>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">AgentHub</span>
+          </div>
+          <button id="drawer-close" type="button" aria-label="Cerrar menú" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <nav aria-label="Navegación móvil" class="flex-1 p-md flex flex-col gap-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-title-md">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="../usuarios/GestionUsuarios.html" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-title-md">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestión de usuarios</span>
+          </a>
+          <a href="../agentes/GestionAgentes.html" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-title-md">smart_toy</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestión de agentes</span>
+          </a>
+          <a href="../skills/Skills.html" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-title-md">extension</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Skills</span>
+          </a>
+          <a href="../contrataciones/Contrataciones.html" class="flex items-center gap-sm px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-title-md">handshake</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Contrataciones de agentes</span>
+          </a>
+          <a href="../errores/LogErrores.html" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded-md bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-title-md">error</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Log de errores</span>
+          </a>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-md md:px-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-md sticky top-0 z-20">
+        <div class="flex items-center gap-sm">
+          <button id="drawer-open" type="button" aria-label="Abrir menú" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-sm md:text-headline-md text-light-on-surface dark:text-dark-on-surface">Log de errores</h1>
+        </div>
+        <button id="theme-toggle" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+          <span id="theme-label" data-design-text-token="label-lg" class="font-label text-label-lg hidden sm:inline">Modo claro</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-md md:p-lg lg:p-xl flex flex-col gap-md">
+        <div id="errors-list" class="flex flex-col gap-sm"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Dropdown Menu -->
+  <div id="error-dropdown" class="fixed z-40 hidden min-w-[190px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shadow-lg py-xs" role="menu">
+    <button id="dropdown-detail-btn" type="button" role="menuitem" class="w-full text-left px-md py-sm flex items-center gap-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-md">terminal</span>
+      <span data-design-text-token="body-md" class="font-body text-body-md">Ver detalle</span>
+    </button>
+    <button id="dropdown-resolve-btn" type="button" role="menuitem" class="w-full text-left px-md py-sm flex items-center gap-sm text-light-success dark:text-dark-success hover:bg-light-success-container/40 dark:hover:bg-dark-success-container/40 transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-md">check_circle</span>
+      <span data-design-text-token="body-md" class="font-body text-body-md">Marcar como resuelto</span>
+    </button>
+  </div>
+
+  <!-- Error Trace Modal -->
+  <div id="error-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-backdrop" class="fixed inset-0 bg-light-on-surface/50"></div>
+    <div id="modal-content" class="relative z-10 w-full max-w-2xl max-h-[870px] rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shadow-lg flex flex-col overflow-hidden" data-stitch-vh="max-h-[870px]===max-h-[85vh]">
+      <header class="flex items-center justify-between gap-md px-lg py-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <h2 id="modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Traza completa del error</h2>
+        <button id="modal-close" type="button" aria-label="Cerrar modal" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </header>
+      <div id="modal-body" class="p-lg overflow-y-auto flex-1 flex flex-col gap-md"></div>
+      <footer class="flex items-center justify-end px-lg py-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <button id="modal-footer-close" type="button" class="px-lg py-sm rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cerrar</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const errors = [
+        {
+          timestamp: '2026-12-02 05:18:42',
+          agente: 'Nexo Facturación',
+          gravedad: 'Crítico',
+          descripcion: 'Tiempo de espera agotado al conectar con la pasarela OCR externa.',
+          traza: 'TimeoutError: OCR_GATEWAY_TIMEOUT after 30000ms\n  at OcrClient.extractInvoice (/app/skills/ocr/client.js:114:15)\n  at NexoAgent.processDocument (/app/agents/nexo/runner.js:68:22)\n  at async ExecutionQueue.dispatch (/app/core/queue.js:41:9)\nRequestId: req_89a1f4c2 | ExitCode: 504'
+        },
+        {
+          timestamp: '2026-12-02 04:55:11',
+          agente: 'Atlas Soporte L2',
+          gravedad: 'Advertencia',
+          descripcion: 'Límite de peticiones por minuto alcanzado en la API del CRM.',
+          traza: 'RateLimitWarning: HTTP 429 Too Many Requests from crm.kinetix.internal\n  at CrmAdapter.fetchTicket (/app/skills/crm/adapter.js:89:11)\n  at AtlasAgent.handleTicket (/app/agents/atlas/index.js:52:18)\nRetry-After: 45s | RequestId: req_77b3d019'
+        },
+        {
+          timestamp: '2026-12-02 03:41:09',
+          agente: 'Nexo Facturación',
+          gravedad: 'Crítico',
+          descripcion: 'Error de validación en esquema JSON al conciliar asiento contable #4491.',
+          traza: 'ValidationError: Missing required property "taxRate" in payload\n  at LedgerValidator.verify (/app/skills/ledger/validator.js:44:7)\n  at NexoAgent.reconcile (/app/agents/nexo/runner.js:102:14)\nDocumentId: FAC-2026-4491'
+        },
+        {
+          timestamp: '2026-12-02 02:12:30',
+          agente: 'Vega Ventas B2B',
+          gravedad: 'Info',
+          descripcion: 'Reintento automático completado tras caída momentánea del webhook de calendario.',
+          traza: 'InfoEvent: Calendar webhook succeeded on attempt 2/3\n  at CalendarSkill.bookSlot (/app/skills/calendar/webhook.js:73:5)\nLatency: 1420ms | RequestId: req_52c8e110'
+        },
+        {
+          timestamp: '2026-12-01 23:49:04',
+          agente: 'Kora Auditoría QA',
+          gravedad: 'Advertencia',
+          descripcion: 'Patrón de número de tarjeta detectado y redactado en salida de chat.',
+          traza: 'PiiRedactionNotice: Matched pattern CREDIT_CARD_PAN in response buffer\n  at PiiFilter.sanitize (/app/skills/pii/filter.js:31:12)\n  at KoraAgent.inspect (/app/agents/kora/audit.js:27:19)\nAction: MASKED_BEFORE_DELIVERY'
+        },
+        {
+          timestamp: '2026-12-01 21:15:57',
+          agente: 'Orión Onboarding',
+          gravedad: 'Crítico',
+          descripcion: 'Token OAuth revocado por el proveedor durante la verificación documental.',
+          traza: 'AuthError: OAuth2 token revoked or expired (invalid_grant)\n  at DocVerify.getToken (/app/skills/docs/oauth.js:58:13)\n  at OrionAgent.verifyTenant (/app/agents/orion/flow.js:91:20)\nTenantId: tnt_logisticasur'
+        }
+      ];
+
+      function badgeClass(gravedad) {
+        if (gravedad === 'Crítico') return 'bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container';
+        if (gravedad === 'Advertencia') return 'bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container';
+        return 'bg-light-tertiary-container text-light-on-tertiary-container dark:bg-dark-tertiary-container dark:text-dark-on-tertiary-container';
+      }
+
+      function badgeId(gravedad) {
+        if (gravedad === 'Crítico') return 'badge-error';
+        if (gravedad === 'Advertencia') return 'badge-warning';
+        return 'badge-info';
+      }
+
+      const list = document.getElementById('errors-list');
+      errors.forEach(function (err, idx) {
+        const row = document.createElement('article');
+        row.setAttribute('data-component-id', 'card-action');
+        row.setAttribute('data-component-type', 'card');
+        row.setAttribute('data-component-variant', 'action');
+        row.className = 'rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-md shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-sm md:gap-md';
+
+        row.innerHTML =
+          '<div class="flex flex-col md:flex-row md:items-center gap-xs md:gap-md min-w-0 flex-1">' +
+            '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">' + err.timestamp + '</span>' +
+            '<span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface shrink-0">' + err.agente + '</span>' +
+            '<span data-component-id="' + badgeId(err.gravedad) + '" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center self-start md:self-auto px-sm py-xs rounded-full shrink-0 ' + badgeClass(err.gravedad) + '"><span data-design-text-token="label-sm" class="font-label text-label-sm">' + err.gravedad + '</span></span>' +
+            '<p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">' + err.descripcion + '</p>' +
+          '</div>' +
+          '<div class="flex justify-end shrink-0">' +
+            '<button type="button" data-error-idx="' + idx + '" aria-label="Acciones para error de ' + err.agente + '" class="error-menu-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container-high"><span class="material-symbols-outlined text-title-md">more_vert</span></button>' +
+          '</div>';
+
+        list.appendChild(row);
+      });
+
+      const dropdown = document.getElementById('error-dropdown');
+      let activeIdx = null;
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('.error-menu-btn');
+        if (btn) {
+          e.stopPropagation();
+          const idx = parseInt(btn.getAttribute('data-error-idx'), 10);
+          if (activeIdx === idx && !dropdown.classList.contains('hidden')) {
+            dropdown.classList.add('hidden');
+            activeIdx = null;
+            return;
+          }
+          activeIdx = idx;
+          const rect = btn.getBoundingClientRect();
+          dropdown.classList.remove('hidden');
+          const menuH = dropdown.offsetHeight || 88;
+          const top = (rect.bottom + menuH > window.innerHeight) ? Math.max(8, rect.top - menuH - 4) : rect.bottom + 4;
+          const right = Math.max(8, window.innerWidth - rect.right);
+          dropdown.style.top = top + 'px';
+          dropdown.style.right = right + 'px';
+          return;
+        }
+        if (!e.target.closest('#error-dropdown')) {
+          dropdown.classList.add('hidden');
+          activeIdx = null;
+        }
+      });
+
+      const modal = document.getElementById('error-modal');
+      const modalBody = document.getElementById('modal-body');
+      const modalContent = document.getElementById('modal-content');
+      function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+
+      document.getElementById('dropdown-detail-btn').addEventListener('click', function () {
+        if (activeIdx !== null) {
+          const err = errors[activeIdx];
+          modalBody.innerHTML =
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-md">' +
+              '<div class="flex flex-col gap-xs"><span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Timestamp</span><span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">' + err.timestamp + '</span></div>' +
+              '<div class="flex flex-col gap-xs"><span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Agente</span><span class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">' + err.agente + '</span></div>' +
+              '<div class="flex flex-col gap-xs"><span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Gravedad</span><span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">' + err.gravedad + '</span></div>' +
+            '</div>' +
+            '<div class="flex flex-col gap-xs"><span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Traza completa</span><pre class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container p-md font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto whitespace-pre-wrap">' + err.traza + '</pre></div>';
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+        dropdown.classList.add('hidden');
+      });
+
+      document.getElementById('dropdown-resolve-btn').addEventListener('click', function () { dropdown.classList.add('hidden'); });
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-footer-close').addEventListener('click', closeModal);
+      document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+      modalContent.addEventListener('click', function (e) { e.stopPropagation(); });
+
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+      function applyTheme(isDark) {
+        if (isDark) {
+          root.classList.add('dark');
+          themeIcon.textContent = 'light_mode';
+          if (themeLabel) themeLabel.textContent = 'Modo claro';
+        } else {
+          root.classList.remove('dark');
+          themeIcon.textContent = 'dark_mode';
+          if (themeLabel) themeLabel.textContent = 'Modo oscuro';
+        }
+      }
+      try { if (sessionStorage.getItem('agenthub-theme') === 'light') applyTheme(false); } catch (e) {}
+      themeToggle.addEventListener('click', function () {
+        const isDark = !root.classList.contains('dark');
+        applyTheme(isDark);
+        try { sessionStorage.setItem('agenthub-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      const drawer = document.getElementById('mobile-drawer');
+      const drawerOpen = document.getElementById('drawer-open');
+      const drawerClose = document.getElementById('drawer-close');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      if (drawerOpen) drawerOpen.addEventListener('click', function () { drawer.classList.remove('hidden'); });
+      if (drawerClose) drawerClose.addEventListener('click', function () { drawer.classList.add('hidden'); });
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', function () { drawer.classList.add('hidden'); });
+    })();
+  </script>
+
+
+</body></html>
