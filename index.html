@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFF8F6">
+  <title>AgentHub | Panel de administración</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#9B2F00',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#FFDBD0',
+            'light-on-primary-container': '#5D1800',
+            'light-secondary': '#006A63',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#99EFE5',
+            'light-on-secondary-container': '#003733',
+            'light-tertiary': '#0051AF',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#D8E2FF',
+            'light-on-tertiary-container': '#002E69',
+            'light-success': '#146C2E',
+            'light-on-success': '#FFFFFF',
+            'light-success-container': '#C4EED0',
+            'light-on-success-container': '#072711',
+            'light-warning': '#8C5000',
+            'light-on-warning': '#FFFFFF',
+            'light-warning-container': '#FFDCBE',
+            'light-on-warning-container': '#2C1600',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#410002',
+            'light-background': '#FFF8F6',
+            'light-on-background': '#261814',
+            'light-surface': '#FFF8F6',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#FFF1ED',
+            'light-surface-container': '#FFE9E3',
+            'light-surface-container-high': '#FCE3DB',
+            'light-on-surface': '#261814',
+            'light-on-surface-variant': '#59413A',
+            'light-outline': '#8D7168',
+            'light-outline-variant': '#E1BFB5',
+            'dark-primary': '#FFB59D',
+            'dark-on-primary': '#5D1800',
+            'dark-primary-container': '#832600',
+            'dark-on-primary-container': '#FFDBD0',
+            'dark-secondary': '#80D5CB',
+            'dark-on-secondary': '#003733',
+            'dark-secondary-container': '#00504A',
+            'dark-on-secondary-container': '#9CF2E8',
+            'dark-tertiary': '#ADC6FF',
+            'dark-on-tertiary': '#002E69',
+            'dark-tertiary-container': '#004494',
+            'dark-on-tertiary-container': '#D8E2FF',
+            'dark-success': '#6DD58C',
+            'dark-on-success': '#003916',
+            'dark-success-container': '#0F5223',
+            'dark-on-success-container': '#C4EED0',
+            'dark-warning': '#FFB870',
+            'dark-on-warning': '#4A2800',
+            'dark-warning-container': '#6B3B00',
+            'dark-on-warning-container': '#FFDCBE',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#1D100C',
+            'dark-on-background': '#F7DDD6',
+            'dark-surface': '#1D100C',
+            'dark-surface-container-lowest': '#170B08',
+            'dark-surface-container-low': '#261814',
+            'dark-surface-container': '#2A1C18',
+            'dark-surface-container-high': '#352722',
+            'dark-on-surface': '#F7DDD6',
+            'dark-on-surface-variant': '#E1BFB5',
+            'dark-outline': '#A88A81',
+            'dark-outline-variant': '#59413A'
+          },
+          borderRadius: {
+            sm: '4px',
+            DEFAULT: '8px',
+            md: '12px',
+            lg: '16px',
+            xl: '24px'
+          },
+          spacing: {
+            xs: '4px',
+            sm: '8px',
+            md: '16px',
+            lg: '24px',
+            xl: '32px',
+            '2xl': '48px'
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            headline: ['Plus Jakarta Sans', 'sans-serif'],
+            title: ['Plus Jakarta Sans', 'sans-serif'],
+            body: ['Instrument Sans', 'sans-serif'],
+            label: ['Instrument Sans', 'sans-serif'],
+            mono: ['Source Code Pro', 'monospace']
+          },
+          fontSize: {
+            'display-md': ['36px', { lineHeight: '44px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '36px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+            'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }]
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+            'surface-exit': '150ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Code+Pro:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-light-background font-body text-body-md text-light-on-background antialiased dark:bg-dark-background dark:text-dark-on-background">
+  <div id="app" class="min-h-screen lg:flex">
+    <button id="drawer-backdrop" type="button" aria-label="Cerrar menú" class="fixed inset-0 z-30 hidden bg-light-on-surface/50 dark:bg-dark-on-surface/50 lg:hidden"></button>
+    <aside id="sidebar" aria-label="Navegación lateral" class="fixed inset-y-0 left-0 z-40 flex h-screen w-72 -translate-x-full shrink-0 flex-col border-r border-light-outline-variant bg-light-surface-container-lowest transition-transform duration-surface-enter dark:border-dark-outline-variant dark:bg-dark-surface-container-low lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+      <div class="flex h-16 items-center gap-sm border-b border-light-outline-variant px-lg dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined flex h-9 w-9 items-center justify-center rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary" aria-hidden="true">hub</span>
+        <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">AgentHub</span>
+        <button id="drawer-close" type="button" aria-label="Cerrar menú" class="ml-auto inline-flex h-9 w-9 items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant lg:hidden"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      </div>
+      <nav aria-label="Navegación principal" class="flex flex-1 flex-col gap-xs p-md">
+        <a href="#dashboard" data-section-target="dashboard" aria-current="page" class="flex items-center gap-sm rounded-md px-md py-sm font-label text-label-lg bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span>Dashboard</a>
+        <a href="#usuarios" data-section-target="usuarios" class="flex items-center gap-sm rounded-md px-md py-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">group</span>Gestión de usuarios</a>
+        <a href="#agentes" data-section-target="agentes" class="flex items-center gap-sm rounded-md px-md py-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>Gestión de agentes</a>
+        <a href="#skills" data-section-target="skills" class="flex items-center gap-sm rounded-md px-md py-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">extension</span>Skills</a>
+        <a href="#contrataciones" data-section-target="contrataciones" class="flex items-center gap-sm rounded-md px-md py-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">handshake</span>Contrataciones</a>
+        <a href="#errores" data-section-target="errores" class="flex items-center gap-sm rounded-md px-md py-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined" aria-hidden="true">error</span>Log de errores</a>
+      </nav>
+    </aside>
+
+    <div class="min-w-0 flex-1">
+      <header class="sticky top-0 z-20 flex h-16 items-center justify-between gap-sm border-b border-light-outline-variant bg-light-surface-container-lowest px-sm dark:border-dark-outline-variant dark:bg-dark-surface-container-low sm:px-md md:gap-md md:px-lg">
+        <div class="flex min-w-0 items-center gap-sm">
+          <button id="drawer-open" type="button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant lg:hidden"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+          <h1 class="min-w-0 flex-1 truncate font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface sm:text-headline-sm">Panel de administración</h1>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false" class="inline-flex shrink-0 items-center gap-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-md py-sm font-label text-label-lg text-light-on-surface dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface">
+          <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+          <span id="theme-label">Modo oscuro</span>
+        </button>
+      </header>
+
+      <main id="main-content" class="flex min-w-0 flex-col gap-lg p-md md:p-lg lg:p-xl">
+        <section id="dashboard" aria-labelledby="dashboard-heading" class="flex flex-col gap-md">
+          <h2 id="dashboard-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Dashboard</h2>
+          <div id="metrics-grid" class="grid grid-cols-1 gap-md md:grid-cols-2"></div>
+          <section aria-label="Actividad semanal" class="w-full">
+            <div class="flex min-h-[200px] w-full flex-col items-center justify-center gap-sm rounded-lg border-2 border-dashed border-light-outline-variant bg-light-surface-container-low/50 p-lg text-center dark:border-dark-outline-variant dark:bg-dark-surface-container-low/50 md:min-h-[260px] md:p-xl">
+              <span class="material-symbols-outlined text-headline-md text-light-outline dark:text-dark-outline" aria-hidden="true">bar_chart</span>
+              <span class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Gráfico de actividad semanal</span>
+            </div>
+          </section>
+        </section>
+        <section id="usuarios" aria-labelledby="usuarios-heading" class="hidden flex-col gap-md" hidden>
+          <h2 id="usuarios-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Gestión de usuarios</h2>
+          <div class="w-full overflow-x-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-sm dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
+            <table class="min-w-max w-full border-collapse text-left">
+              <thead class="bg-light-surface-container-low dark:bg-dark-surface-container">
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <th scope="col" class="whitespace-nowrap px-md py-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Nombre</th>
+                  <th scope="col" class="whitespace-nowrap px-md py-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Email</th>
+                  <th scope="col" class="whitespace-nowrap px-md py-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Plan</th>
+                  <th scope="col" class="whitespace-nowrap px-md py-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Estado</th>
+                                  <th scope="col" class="whitespace-nowrap px-md py-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="agentes" aria-labelledby="agentes-heading" class="hidden flex-col gap-md" hidden>
+          <h2 id="agentes-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Gestión de agentes</h2>
+          <div id="agents-list" class="flex flex-col gap-md"></div>
+        </section>
+        <section id="skills" aria-labelledby="skills-heading" class="hidden flex-col gap-md" hidden>
+          <h2 id="skills-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Skills</h2>
+          <p class="flex items-start gap-sm rounded-lg border border-light-outline-variant bg-light-secondary-container/50 p-md text-light-on-surface dark:border-dark-outline-variant dark:bg-dark-secondary-container/30 dark:text-dark-on-surface">
+            <span class="material-symbols-outlined shrink-0 text-light-secondary dark:text-dark-secondary" aria-hidden="true">info</span>
+            <span>Una skill es una capacidad que se puede habilitar para un agente y que amplía las tareas que puede realizar en AgentHub.</span>
+          </p>
+          <div id="skills-catalog" class="flex flex-col gap-md"></div>
+        </section>
+        <section id="contrataciones" aria-labelledby="contrataciones-heading" class="hidden flex-col gap-md" hidden>
+          <h2 id="contrataciones-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Contrataciones de agentes</h2>
+          <div class="w-full overflow-x-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-sm dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
+            <table class="min-w-max w-full border-collapse text-left">
+              <thead class="bg-light-surface-container-low dark:bg-dark-surface-container">
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <th scope="col" class="whitespace-nowrap px-md py-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cliente</th>
+                  <th scope="col" class="whitespace-nowrap px-md py-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Agente alquilado</th>
+                  <th scope="col" class="whitespace-nowrap px-md py-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Skills contratadas</th>
+                  <th scope="col" class="whitespace-nowrap px-md py-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Inicio</th>
+                  <th scope="col" class="whitespace-nowrap px-md py-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Fin</th>
+                  <th scope="col" class="whitespace-nowrap px-md py-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Importe total</th>
+                                  <th scope="col" class="whitespace-nowrap px-md py-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="contracts-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="errores" aria-labelledby="errores-heading" class="hidden flex-col gap-md" hidden>
+          <h2 id="errores-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Log de errores</h2>
+          <div id="errors-list" class="flex flex-col gap-sm"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog id="record-modal" aria-labelledby="record-modal-title" class="m-auto max-h-screen w-11/12 max-w-2xl overflow-y-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-0 text-light-on-surface shadow-lg backdrop:bg-light-on-surface/50 dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:text-dark-on-surface dark:backdrop:bg-dark-on-surface/50">
+    <div class="flex flex-col gap-md p-md sm:p-lg">
+      <header class="flex items-start justify-between gap-md border-b border-light-outline-variant pb-md dark:border-dark-outline-variant">
+        <h2 id="record-modal-title" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface"></h2>
+        <button id="record-modal-close" type="button" aria-label="Cerrar diálogo" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div id="record-modal-content" class="flex flex-col gap-md"></div>
+    </div>
+  </dialog>
+  <script>
+    (function () {
+      const sectionLinks = Array.from(document.querySelectorAll('[data-section-target]'));
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+      const sidebar = document.getElementById('sidebar');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const drawerOpen = document.getElementById('drawer-open');
+      const drawerClose = document.getElementById('drawer-close');
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+      const activeLinkClasses = ['bg-light-primary-container', 'text-light-on-primary-container', 'dark:bg-dark-primary-container', 'dark:text-dark-on-primary-container'];
+      const inactiveLinkClasses = ['text-light-on-surface-variant', 'dark:text-dark-on-surface-variant'];
+
+      function setTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.setAttribute('aria-label', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        themeLabel.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
+      }
+
+      function setSection(sectionId) {
+        sections.forEach(function (section) {
+          const isActive = section.id === sectionId;
+          section.hidden = !isActive;
+          section.classList.toggle('hidden', !isActive);
+          if (isActive) section.classList.add('flex');
+          else section.classList.remove('flex');
+        });
+
+        sectionLinks.forEach(function (link) {
+          const isActive = link.dataset.sectionTarget === sectionId;
+          link.toggleAttribute('aria-current', isActive);
+          if (isActive) {
+            link.setAttribute('aria-current', 'page');
+            link.classList.remove(...inactiveLinkClasses);
+            link.classList.add(...activeLinkClasses);
+          } else {
+            link.removeAttribute('aria-current');
+            link.classList.remove(...activeLinkClasses);
+            link.classList.add(...inactiveLinkClasses);
+          }
+        });
+
+        if (window.location.hash !== '#' + sectionId) window.history.replaceState(null, '', '#' + sectionId);
+      }
+
+      function setDrawerOpen(isOpen) {
+        sidebar.classList.toggle('-translate-x-full', !isOpen);
+        sidebar.classList.toggle('translate-x-0', isOpen);
+        drawerBackdrop.classList.toggle('hidden', !isOpen);
+        drawerOpen.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      sectionLinks.forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          setSection(link.dataset.sectionTarget);
+          setDrawerOpen(false);
+        });
+      });
+
+      drawerOpen.addEventListener('click', function () { setDrawerOpen(true); });
+      drawerClose.addEventListener('click', function () { setDrawerOpen(false); });
+      drawerBackdrop.addEventListener('click', function () { setDrawerOpen(false); });
+
+      themeToggle.addEventListener('click', function () {
+        setTheme(!document.documentElement.classList.contains('dark'));
+      });
+
+      const initialSection = window.location.hash.slice(1);
+      setSection(sections.some(function (section) { return section.id === initialSection; }) ? initialSection : 'dashboard');
+      setTheme(document.documentElement.classList.contains('dark'));
+    })();
+  </script>
+  <script>
+    (function () {
+      const metrics = [
+        { label: 'Ingresos generados durante el mes', value: '24.850 €', icon: 'payments', accent: 'bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container' },
+        { label: 'Pérdidas por descuentos y cupones', value: '1.420 €', icon: 'sell', accent: 'bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container' },
+        { label: 'Agentes activos', value: '38', icon: 'smart_toy', accent: 'bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container' },
+        { label: 'Agentes que están fallando', value: '3', icon: 'warning', accent: 'bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container' }
+      ];
+
+      const users = [
+        { id: 'USR-1041', nombre: 'Elena Navarro', email: 'elena.navarro@kinetix.es', plan: 'Enterprise', estado: 'Activo', empresa: 'Kinetix Solutions S.L.', registro: '14/03/2025', agentes: 8, ultimoAcceso: '02/12/2026 09:42' },
+        { id: 'USR-1042', nombre: 'Carlos Mendoza', email: 'cmendoza@nordicflow.io', plan: 'Pro', estado: 'Activo', empresa: 'NordicFlow Iberia', registro: '28/05/2025', agentes: 4, ultimoAcceso: '02/12/2026 08:15' },
+        { id: 'USR-1043', nombre: 'Lucía Serrano', email: 'lucia@veridianlabs.com', plan: 'Starter', estado: 'Inactivo', empresa: 'Veridian Labs', registro: '09/07/2025', agentes: 1, ultimoAcceso: '19/11/2026 17:30' },
+        { id: 'USR-1044', nombre: 'Javier Ortega', email: 'j.ortega@logisticasur.es', plan: 'Pro', estado: 'Activo', empresa: 'Logística Sur', registro: '22/08/2025', agentes: 5, ultimoAcceso: '01/12/2026 21:04' },
+        { id: 'USR-1045', nombre: 'Marta Domínguez', email: 'marta@finanzaspro.es', plan: 'Enterprise', estado: 'Suspendido', empresa: 'FinanzasPro Asesores', registro: '03/10/2025', agentes: 6, ultimoAcceso: '11/11/2026 12:50' },
+        { id: 'USR-1046', nombre: 'Andrés Morales', email: 'amorales@atelierdigital.es', plan: 'Pro', estado: 'Activo', empresa: 'Atelier Digital', registro: '17/01/2026', agentes: 3, ultimoAcceso: '02/12/2026 10:05' }
+      ];
+
+      const agents = [
+        {
+          nombre: 'Atlas Soporte L2', propietario: 'Elena Navarro', estado: 'Activo',
+          skills: ['Clasificación de tickets', 'Consulta CRM', 'Resumen multilingüe'],
+          prompt: 'Eres Atlas Soporte L2, un agente técnico especializado en resolver incidencias de nivel 2 para clientes de Kinetix. Consulta siempre el historial del ticket en el CRM antes de responder y escala a ingeniería si detectas errores 5xx persistentes.'
+        },
+        {
+          nombre: 'Vega Ventas B2B', propietario: 'Carlos Mendoza', estado: 'Activo',
+          skills: ['Cualificación de leads', 'Generación de presupuestos', 'Agenda automática'],
+          prompt: 'Eres Vega Ventas B2B. Tu objetivo es cualificar prospectos entrantes evaluando tamaño de empresa, presupuesto estimado y urgencia, y proponer una reunión en el calendario del equipo comercial.'
+        },
+        {
+          nombre: 'Nexo Facturación', propietario: 'Marta Domínguez', estado: 'Fallando',
+          skills: ['Conciliación bancaria', 'Lectura OCR de facturas', 'Alertas fiscales'],
+          prompt: 'Eres Nexo Facturación. Extrae importes, NIF y fechas de vencimiento de cada factura recibida, valida la coherencia con los asientos contables y notifica cualquier discrepancia.'
+        },
+        {
+          nombre: 'Orión Onboarding', propietario: 'Javier Ortega', estado: 'Inactivo',
+          skills: ['Guía interactiva', 'Verificación documental'],
+          prompt: 'Eres Orión Onboarding. Acompaña a los nuevos clientes durante sus primeros 7 días configurando credenciales, validando documentos de alta y resolviendo dudas frecuentes.'
+        },
+        {
+          nombre: 'Kora Auditoría QA', propietario: 'Andrés Morales', estado: 'Activo',
+          skills: ['Revisión de tono', 'Detección de PII', 'Evaluación de respuestas'],
+          prompt: 'Eres Kora Auditoría QA. Revisa las transcripciones generadas por otros agentes para detectar datos personales sensibles (PII) y verificar que el tono cumple las guías de marca.'
+        }
+      ];
+
+      const skills = [
+        { nombre: 'Consulta CRM', descripcion: 'Lee y actualiza fichas de clientes, historial de tickets y oportunidades comerciales en tiempo real.', agentes: 14 },
+        { nombre: 'Lectura OCR de facturas', descripcion: 'Extrae importes, impuestos, NIF y líneas de detalle desde documentos PDF e imágenes escaneadas.', agentes: 9 },
+        { nombre: 'Clasificación de tickets', descripcion: 'Etiqueta automáticamente la prioridad, el departamento y el idioma de cada consulta entrante.', agentes: 18 },
+        { nombre: 'Detección de PII', descripcion: 'Identifica y enmascara datos personales sensibles antes de registrar trazas o enviar respuestas.', agentes: 11 },
+        { nombre: 'Agenda automática', descripcion: 'Consulta disponibilidad en calendarios corporativos y propone franjas horarias confirmables.', agentes: 7 }
+      ];
+
+      const contracts = [
+        { cliente: 'Kinetix Solutions S.L.', agente: 'Atlas Soporte L2', inicio: '01/10/2026', fin: '31/03/2027', total: '4.200 €', skills: [{ nombre: 'Clasificación de tickets', precio: '1.200 €' }, { nombre: 'Consulta CRM', precio: '1.800 €' }, { nombre: 'Resumen multilingüe', precio: '1.200 €' }] },
+        { cliente: 'NordicFlow Iberia', agente: 'Vega Ventas B2B', inicio: '15/09/2026', fin: '15/03/2027', total: '3.450 €', skills: [{ nombre: 'Cualificación de leads', precio: '1.500 €' }, { nombre: 'Agenda automática', precio: '950 €' }, { nombre: 'Generación de presupuestos', precio: '1.000 €' }] },
+        { cliente: 'FinanzasPro Asesores', agente: 'Nexo Facturación', inicio: '01/02/2026', fin: '31/08/2026', total: '2.900 €', skills: [{ nombre: 'Lectura OCR de facturas', precio: '1.700 €' }, { nombre: 'Conciliación bancaria', precio: '1.200 €' }] },
+        { cliente: 'Logística Sur', agente: 'Orión Onboarding', inicio: '10/01/2026', fin: '10/07/2026', total: '1.850 €', skills: [{ nombre: 'Guía interactiva', precio: '1.050 €' }, { nombre: 'Verificación documental', precio: '800 €' }] },
+        { cliente: 'Atelier Digital', agente: 'Kora Auditoría QA', inicio: '01/11/2026', fin: '01/05/2027', total: '2.600 €', skills: [{ nombre: 'Detección de PII', precio: '1.400 €' }, { nombre: 'Evaluación de respuestas', precio: '1.200 €' }] }
+      ];
+
+      const errors = [
+        { timestamp: '2026-12-02 05:18:42', agente: 'Nexo Facturación', tipo: 'Crítico', descripcion: 'Tiempo de espera agotado al conectar con la pasarela OCR externa.', traza: 'TimeoutError: OCR_GATEWAY_TIMEOUT after 30000ms\n  at OcrClient.extractInvoice (/app/skills/ocr/client.js:114:15)\n  at NexoAgent.processDocument (/app/agents/nexo/runner.js:68:22)\n  at async ExecutionQueue.dispatch (/app/core/queue.js:41:9)\nRequestId: req_89a1f4c2 | ExitCode: 504' },
+        { timestamp: '2026-12-02 04:55:11', agente: 'Atlas Soporte L2', tipo: 'Advertencia', descripcion: 'Límite de peticiones por minuto alcanzado en la API del CRM.', traza: 'RateLimitWarning: HTTP 429 Too Many Requests from crm.kinetix.internal\n  at CrmAdapter.fetchTicket (/app/skills/crm/adapter.js:89:11)\n  at AtlasAgent.handleTicket (/app/agents/atlas/index.js:52:18)\nRetry-After: 45s | RequestId: req_77b3d019' },
+        { timestamp: '2026-12-02 03:41:09', agente: 'Nexo Facturación', tipo: 'Crítico', descripcion: 'Error de validación en esquema JSON al conciliar asiento contable #4491.', traza: 'ValidationError: Missing required property "taxRate" in payload\n  at LedgerValidator.verify (/app/skills/ledger/validator.js:44:7)\n  at NexoAgent.reconcile (/app/agents/nexo/runner.js:102:14)\nDocumentId: FAC-2026-4491' },
+        { timestamp: '2026-12-02 02:12:30', agente: 'Vega Ventas B2B', tipo: 'Info', descripcion: 'Reintento automático completado tras caída momentánea del webhook de calendario.', traza: 'InfoEvent: Calendar webhook succeeded on attempt 2/3\n  at CalendarSkill.bookSlot (/app/skills/calendar/webhook.js:73:5)\nLatency: 1420ms | RequestId: req_52c8e110' },
+        { timestamp: '2026-12-01 23:49:04', agente: 'Kora Auditoría QA', tipo: 'Advertencia', descripcion: 'Patrón de número de tarjeta detectado y redactado en salida de chat.', traza: 'PiiRedactionNotice: Matched pattern CREDIT_CARD_PAN in response buffer\n  at PiiFilter.sanitize (/app/skills/pii/filter.js:31:12)\n  at KoraAgent.inspect (/app/agents/kora/audit.js:27:19)\nAction: MASKED_BEFORE_DELIVERY' },
+        { timestamp: '2026-12-01 21:15:57', agente: 'Orión Onboarding', tipo: 'Crítico', descripcion: 'Token OAuth revocado por el proveedor durante la verificación documental.', traza: 'AuthError: OAuth2 token revoked or expired (invalid_grant)\n  at DocVerify.getToken (/app/skills/docs/oauth.js:58:13)\n  at OrionAgent.verifyTenant (/app/agents/orion/flow.js:91:20)\nTenantId: tnt_logisticasur' }
+      ];
+
+      function statusBadgeClasses(status) {
+        if (status === 'Activo') return 'bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container';
+        if (status === 'Inactivo') return 'bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container';
+        return 'bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container';
+      }
+
+      function errorBadgeClasses(type) {
+        if (type === 'Crítico') return 'bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container';
+        if (type === 'Advertencia') return 'bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container';
+        return 'bg-light-tertiary-container text-light-on-tertiary-container dark:bg-dark-tertiary-container dark:text-dark-on-tertiary-container';
+      }
+
+      function renderActionMenu(recordId, recordName, actions) {
+        const actionButtons = actions.map(function (action) {
+          return '<button type="button" class="w-full rounded-md px-md py-sm text-left font-label text-label-md text-light-on-surface hover:bg-light-surface-container dark:text-dark-on-surface dark:hover:bg-dark-surface-container" data-menu-action="' + action.id + '" data-record-id="' + recordId + '">' + action.label + '</button>';
+        }).join('');
+        return '<details id="action-menu-' + recordId + '" class="action-menu flex flex-col items-end gap-xs" data-record-id="' + recordId + '"><summary class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:text-dark-on-surface-variant dark:hover:bg-dark-surface-container dark:focus-visible:ring-dark-primary" aria-label="Acciones para ' + recordName + '"><span class="material-symbols-outlined" aria-hidden="true">more_vert</span></summary><div class="flex w-48 flex-col gap-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-xs shadow-sm dark:border-dark-outline-variant dark:bg-dark-surface-container">' + actionButtons + '</div></details>';
+      }
+
+      const recordModal = document.getElementById('record-modal');
+      const recordModalTitle = document.getElementById('record-modal-title');
+      const recordModalContent = document.getElementById('record-modal-content');
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (character) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
+        });
+      }
+
+      function renderDetailFields(fields) {
+        return '<dl class="grid grid-cols-1 gap-sm sm:grid-cols-2">' + fields.map(function (field) {
+          return '<div class="flex flex-col gap-xs rounded-md bg-light-surface-container-low p-sm dark:bg-dark-surface-container"><dt class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + escapeHtml(field[0]) + '</dt><dd class="break-words text-body-md text-light-on-surface dark:text-dark-on-surface">' + escapeHtml(field[1]) + '</dd></div>';
+        }).join('') + '</dl>';
+      }
+
+      function showRecordModal(title, content) {
+        recordModalTitle.textContent = title;
+        recordModalContent.innerHTML = content;
+        recordModal.showModal();
+      }
+
+      function openRecordModal(action, recordId) {
+        if (action === 'view') {
+          const user = users.find(function (item) { return item.id === recordId; });
+          if (user) {
+            showRecordModal('Detalle de usuario', renderDetailFields([
+              ['ID', user.id], ['Nombre', user.nombre], ['Email', user.email], ['Plan', user.plan],
+              ['Estado', user.estado], ['Empresa', user.empresa], ['Fecha de registro', user.registro],
+              ['Agentes', user.agentes], ['Último acceso', user.ultimoAcceso]
+            ]));
+            return;
+          }
+
+          if (recordId.startsWith('contract-')) {
+            const contract = contracts[Number(recordId.slice('contract-'.length)) - 1];
+            if (contract) {
+              const skillRows = contract.skills.map(function (skill) {
+                return '<li class="flex flex-col gap-xs rounded-md bg-light-surface-container-low p-sm dark:bg-dark-surface-container sm:flex-row sm:items-center sm:justify-between"><span class="text-body-md text-light-on-surface dark:text-dark-on-surface">' + escapeHtml(skill.nombre) + '</span><span class="font-label text-label-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">' + escapeHtml(skill.precio) + '</span></li>';
+              }).join('');
+              showRecordModal('Detalle de contratación', renderDetailFields([
+                ['Cliente', contract.cliente], ['Agente alquilado', contract.agente],
+                ['Fecha de inicio', contract.inicio], ['Fecha de fin', contract.fin], ['Importe total', contract.total]
+              ]) + '<section class="flex flex-col gap-sm"><h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Skills contratadas y precio</h3><ul class="flex flex-col gap-xs">' + skillRows + '</ul></section>');
+              return;
+            }
+          }
+
+          if (recordId.startsWith('error-')) {
+            const error = errors[Number(recordId.slice('error-'.length)) - 1];
+            if (error) {
+              showRecordModal('Detalle de error', renderDetailFields([
+                ['Timestamp', error.timestamp], ['Agente', error.agente], ['Tipo', error.tipo], ['Descripción', error.descripcion]
+              ]) + '<section class="flex flex-col gap-sm"><h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Traza completa</h3><pre class="overflow-x-auto whitespace-pre-wrap break-words rounded-md bg-light-surface-container-low p-sm font-mono text-mono-sm text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface">' + escapeHtml(error.traza) + '</pre></section>');
+            }
+          }
+        }
+
+        if (action === 'configure' && recordId.startsWith('agent-')) {
+          const agent = agents[Number(recordId.slice('agent-'.length)) - 1];
+          if (agent) {
+            showRecordModal('Configurar agente: ' + agent.nombre, '<label for="agent-prompt" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Prompt del sistema</label><textarea id="agent-prompt" class="min-h-48 w-full resize-y rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-sm font-mono text-body-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:focus-visible:ring-dark-primary">' + escapeHtml(agent.prompt) + '</textarea>');
+          }
+        }
+      }
+
+      document.getElementById('record-modal-close').addEventListener('click', function () {
+        recordModal.close();
+      });
+
+      recordModal.addEventListener('click', function (event) {
+        if (event.target === recordModal) recordModal.close();
+      });
+
+      document.getElementById('metrics-grid').innerHTML = metrics.map(function (metric) {
+        return '<article class="flex items-start justify-between gap-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-md shadow-sm dark:border-dark-outline-variant dark:bg-dark-surface-container-low md:p-lg"><div class="flex min-w-0 flex-col gap-xs"><span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + metric.label + '</span><span class="font-display text-display-md-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums">' + metric.value + '</span></div><span class="material-symbols-outlined flex h-11 w-11 shrink-0 items-center justify-center rounded-md ' + metric.accent + '" aria-hidden="true">' + metric.icon + '</span></article>';
+      }).join('');
+
+      document.getElementById('users-tbody').innerHTML = users.map(function (user) {
+        return '<tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"><td class="whitespace-nowrap px-md py-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">' + user.nombre + '</td><td class="whitespace-nowrap px-md py-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + user.email + '</td><td class="whitespace-nowrap px-md py-md text-light-on-surface dark:text-dark-on-surface">' + user.plan + '</td><td class="whitespace-nowrap px-md py-md"><span role="status" class="inline-flex rounded-full px-sm py-xs font-label text-label-sm ' + statusBadgeClasses(user.estado) + '">' + user.estado + '</span></td><td class="px-sm py-sm">' + renderActionMenu(user.id, user.nombre, [{ id: 'view', label: 'Ver detalle' }, { id: 'delete', label: 'Eliminar' }]) + '</td></tr>';
+      }).join('');
+
+      document.getElementById('agents-list').innerHTML = agents.map(function (agent, index) {
+        const skillsList = agent.skills.map(function (skill) {
+          return '<li class="inline-flex items-center gap-xs rounded-full bg-light-surface-container px-sm py-xs text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">extension</span>' + skill + '</li>';
+        }).join('');
+        return '<article class="flex flex-col gap-sm rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-md shadow-sm dark:border-dark-outline-variant dark:bg-dark-surface-container-low md:p-lg"><div class="flex flex-col gap-sm md:flex-row md:items-center md:justify-between"><div class="flex min-w-0 flex-col gap-xs sm:flex-row sm:items-center sm:gap-md"><h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + agent.nombre + '</h3><span class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Propietario: ' + agent.propietario + '</span></div><div class="flex flex-wrap items-center justify-between gap-sm md:justify-end"><span role="status" class="inline-flex rounded-full px-sm py-xs font-label text-label-sm ' + statusBadgeClasses(agent.estado) + '">' + agent.estado + '</span><button type="button" class="skills-toggle inline-flex items-center gap-xs rounded-full border border-light-outline-variant px-md py-xs text-light-on-surface dark:border-dark-outline-variant dark:text-dark-on-surface" data-agent-index="' + index + '" aria-expanded="false" aria-controls="agent-skills-' + index + '"><span class="font-label text-label-md">Skills (' + agent.skills.length + ')</span><span class="material-symbols-outlined transition-transform duration-surface-enter" aria-hidden="true">expand_more</span></button>' + renderActionMenu('agent-' + (index + 1), agent.nombre, [{ id: 'configure', label: 'Configurar' }, { id: 'delete', label: 'Eliminar' }]) + '</div></div><div id="agent-skills-' + index + '" class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-surface-enter ease-surface-enter" aria-hidden="true"><div class="overflow-hidden"><div class="flex flex-col gap-xs border-t border-light-outline-variant pt-sm dark:border-dark-outline-variant"><span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Skills asociadas</span><ul class="flex flex-wrap gap-xs">' + skillsList + '</ul></div></div></div></article>';
+      }).join('');
+
+      document.getElementById('agents-list').addEventListener('click', function (event) {
+        const toggle = event.target.closest('.skills-toggle');
+        if (!toggle) return;
+        const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isExpanded));
+        panel.setAttribute('aria-hidden', String(isExpanded));
+        panel.classList.toggle('grid-rows-[1fr]', !isExpanded);
+        panel.classList.toggle('grid-rows-[0fr]', isExpanded);
+        panel.classList.toggle('opacity-100', !isExpanded);
+        panel.classList.toggle('opacity-0', isExpanded);
+        toggle.querySelector('.material-symbols-outlined').classList.toggle('rotate-180', !isExpanded);
+      });
+
+      document.getElementById('skills-catalog').innerHTML = skills.map(function (skill, index) {
+        return '<article class="flex flex-col gap-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-md shadow-sm dark:border-dark-outline-variant dark:bg-dark-surface-container-low md:flex-row md:items-center md:justify-between md:p-lg"><div class="flex min-w-0 flex-1 flex-col gap-xs"><h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + skill.nombre + '</h3><p class="text-pretty text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + skill.descripcion + '</p></div><span role="status" class="inline-flex shrink-0 self-start rounded-full bg-light-tertiary-container px-sm py-xs font-label text-label-sm text-light-on-tertiary-container dark:bg-dark-tertiary-container dark:text-dark-on-tertiary-container md:self-center">' + skill.agentes + ' agentes</span>' + renderActionMenu('skill-' + (index + 1), skill.nombre, [{ id: 'view', label: 'Ver detalle' }, { id: 'delete', label: 'Eliminar' }]) + '</article>';
+      }).join('');
+
+      document.getElementById('contracts-tbody').innerHTML = contracts.map(function (contract, index) {
+        const skillNames = contract.skills.map(function (skill) { return skill.nombre; }).join(', ');
+        return '<tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container"><td class="whitespace-nowrap px-md py-md font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">' + contract.cliente + '</td><td class="whitespace-nowrap px-md py-md text-light-on-surface dark:text-dark-on-surface">' + contract.agente + '</td><td class="max-w-xs px-md py-md text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + skillNames + '</td><td class="whitespace-nowrap px-md py-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">' + contract.inicio + '</td><td class="whitespace-nowrap px-md py-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">' + contract.fin + '</td><td class="whitespace-nowrap px-md py-md font-label text-label-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">' + contract.total + '</td><td class="px-sm py-sm">' + renderActionMenu('contract-' + (index + 1), contract.cliente, [{ id: 'view', label: 'Ver detalle' }]) + '</td></tr>';
+      }).join('');
+
+      document.getElementById('errors-list').innerHTML = errors.map(function (error, index) {
+        return '<article class="flex flex-col gap-sm rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-md shadow-sm dark:border-dark-outline-variant dark:bg-dark-surface-container-low md:flex-row md:items-center md:justify-between md:gap-md"><div class="flex min-w-0 flex-1 flex-col gap-xs md:flex-row md:items-center md:gap-md"><span class="shrink-0 font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">' + error.timestamp + '</span><span class="shrink-0 font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + error.agente + '</span><span role="status" class="inline-flex shrink-0 self-start rounded-full px-sm py-xs font-label text-label-sm ' + errorBadgeClasses(error.tipo) + '">' + error.tipo + '</span><p class="text-pretty text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + error.descripcion + '</p></div>' + renderActionMenu('error-' + (index + 1), error.agente, [{ id: 'view', label: 'Ver detalle' }, { id: 'resolve', label: 'Marcar como resuelto' }]) + '</article>';
+      }).join('');
+
+      document.addEventListener('click', function (event) {
+        const selectedAction = event.target.closest('[data-menu-action]');
+        if (selectedAction) {
+          openRecordModal(selectedAction.getAttribute('data-menu-action'), selectedAction.getAttribute('data-record-id'));
+          const menu = selectedAction.closest('.action-menu');
+          if (menu) menu.open = false;
+          return;
+        }
+
+        document.querySelectorAll('details.action-menu[open]').forEach(function (menu) {
+          if (!menu.contains(event.target)) menu.open = false;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

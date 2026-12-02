@@ -62,7 +62,7 @@ El prototipo ofrece una referencia visual e interactiva para un desarrollo futur
 ### 3.6 Log de errores
 
 1. El registro muestra al menos seis errores hardcodeados. Cada entrada presenta timestamp, nombre del agente, tipo de error o nivel de gravedad y una descripción breve.
-2. El tipo o nivel de gravedad se muestra en un badge con código de color. No se especifica una taxonomía de errores ni una correspondencia concreta entre categorías y colores.
+2. Los errores se categorizan como «Crítico», «Advertencia» o «Info». Cada categoría se muestra en un badge con código de color: «Crítico» usa el color semántico `error`, «Advertencia» usa `warning` e «Info» usa `tertiary`, con sus tokens equivalentes en modo claro y oscuro.
 3. En móvil, timestamp, agente, badge y descripción pueden distribuirse en varias líneas; en pantallas mayores se organizan según el espacio disponible.
 4. Cada entrada incluye un dropdown identificado con `⋮`, con «Ver detalle» y «Marcar como resuelto». Esta última opción no ejecuta ninguna acción.
 5. «Ver detalle» abre un modal que muestra la traza completa del error. El modal adapta su anchura al viewport y permite desplazamiento vertical si el contenido no cabe. Se cierra con su botón o al hacer clic en el backdrop; hacer clic en el contenido no lo cierra.
@@ -74,7 +74,7 @@ El prototipo ofrece una referencia visual e interactiva para un desarrollo futur
 - **Contenedor de tabla responsive:** contiene las tablas de usuarios y contrataciones. En móvil permite desplazamiento horizontal dentro del contenedor cuando las columnas no caben, sin desbordar horizontalmente la página.
 - **Dropdown de acciones:** presenta las opciones disponibles para el registro asociado, se cierra al hacer clic fuera y no queda recortado por los límites del viewport. Se utiliza en usuarios, agentes, skills, contrataciones y errores.
 - **Modal:** presenta el contenido de detalle o configuración, adapta su anchura al viewport y permite desplazamiento vertical si el contenido no cabe. Se cierra con su botón o haciendo clic en el backdrop. Se utiliza en usuarios, agentes, contrataciones y errores.
-- **Badge de estado o gravedad:** representa visualmente estados de usuario y agente, y el tipo o nivel de gravedad de un error. Los badges de error usan código de color, sin establecer una taxonomía ni una correspondencia específica en esta especificación.
+- **Badge de estado o gravedad:** representa visualmente estados de usuario y agente, y el tipo o nivel de gravedad de un error. En errores, «Crítico» usa `error`, «Advertencia» usa `warning` e «Info» usa `tertiary`, con los tokens correspondientes al tema activo.
 - **Lista de skills colapsable:** muestra u oculta las skills asociadas a un agente con una transición suave. Se utiliza en Gestión de agentes.
 - **Toggle de modo oscuro:** alterna entre los modos claro y oscuro usando utilidades `dark:` de Tailwind. Conserva el modo elegido al navegar entre secciones y se presenta en la barra superior.
 
@@ -97,7 +97,7 @@ El prototipo ofrece una referencia visual e interactiva para un desarrollo futur
 15. «Configurar» de un agente muestra su prompt de sistema en un `<textarea>` editable.
 16. La lista de skills de cada agente está oculta al cargar la sección; el control la expande y vuelve a contraer con una transición suave.
 17. El detalle de un contrato muestra cada skill contratada con su precio individual y el importe total.
-18. Cada error presenta un badge con código de color que identifica visualmente su tipo o nivel de gravedad. Este criterio no prescribe categorías ni colores concretos.
+18. Cada error presenta un badge según su categoría: «Crítico» con color semántico `error`, «Advertencia» con `warning` e «Info» con `tertiary`; el badge usa los tokens del tema activo.
 19. El toggle cambia entre modo claro y oscuro usando utilidades `dark:` de Tailwind.
 20. Al cambiar de sección, el modo visual elegido se conserva durante la sesión.
 21. La implementación se limita a un único `index.html`, HTML semántico, Tailwind CSS vía CDN y JavaScript vanilla; no requiere framework, herramienta de build, CSS personalizado, estilos inline, API, backend ni persistencia.
